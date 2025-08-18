@@ -1,9 +1,22 @@
 package docker.practice.oopfun
 
+/**
+ * Special Methods
+ * - JVM methods
+ * -- Equals - customise the equality test
+ * -- hashCode - "unique" numbers for an instance
+ * -- toString - human-readable String representation for an instance
+ * Important: Make equals and hashCode consistent: two "equal" instances should have the same hashCode
+ *
+ * Operator Overloading
+ * - Change the behaviour of mathematical operators on your own types .... 1 + 1 = 11 etc
+ *
+ */
+
 object SpecialMethods {
     // special methods in Java/JVM: equals, hashCode, toString
     class Person(val name: String, val age: Int) {
-        override fun equals(other: Any?): Boolean = when(other) {
+        override fun equals(other: Any?): Boolean = when (other) {
             is Person -> name == other.name && age == other.age
             else -> false
         }
@@ -33,8 +46,10 @@ object SpecialMethods {
             this.age - another.age
     }
 
+    /** ------------------------------------
+     * Operator overloading
+     */
     class ComplexNumber(var re: Double, var im: Double) {
-        // operator overloading
         // plus, minus, times, div, rem
         operator fun plus(other: ComplexNumber) =
             ComplexNumber(re + other.re, im + other.im)
@@ -50,6 +65,7 @@ object SpecialMethods {
 
         // inc, dec - for x++, x--
         operator fun inc(): ComplexNumber = ComplexNumber(re + 1, im)
+
         // unaryPlus, unaryMinus - for -x, +x
         operator fun unaryMinus(): ComplexNumber = ComplexNumber(-re, -im)
 
@@ -83,7 +99,9 @@ object SpecialMethods {
         operator fun contains(v: Double): Boolean =
             re == v || im == v
 
-        // destructuring operators (Python-style declaration)
+        /** -------------
+         * destructuring operators (Python-style declaration)
+         */
         // val (x,y) = cn
         operator fun component1() = re
         operator fun component2() = im
@@ -134,7 +152,7 @@ object SpecialMethods {
             val y = cn.component2()
             val l = cn.component3()
          */
-        val (x,y,l) = cn
+        val (x, y, l) = cn
         println(x)
         println(y)
 
