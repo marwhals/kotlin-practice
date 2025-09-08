@@ -1,0 +1,70 @@
+package docker.practice.practice
+
+import java.awt.image.BufferedImage
+import java.io.File
+import javax.imageio.ImageIO
+
+/**
+ * Requirements
+ * - Crop a picture
+ * - Needs coordinates: x,y, width and height
+ */
+
+class Image(val bufferedImage: BufferedImage) {
+    val width = bufferedImage.width
+    val height = bufferedImage.height
+
+    fun save(path: String) =
+        ImageIO.write(bufferedImage, "JPG", File(path))
+
+    fun saveResource(path: String) =
+        save("src/main/resources/$path")
+
+    /**
+     * Requirements
+     * - Check dimensions - return null if any dimension is invalid
+     * - Create a black image of width x height
+     * - Iterate through coordinates x .. < x + w, y < .. < y + h
+     *  - Use buffImage.getRGB to get a pixel from the original image
+     *  - Use resultImage.buffImage.setRGB to set a pixel in the result
+     *  - Calculate the coordinates
+     * - Return the resulting image
+     */
+
+    fun crop(x: Int, y: Int, w: Int, h: Int): Image? {
+        // Dimension checks
+        if (x < 0 || x >= width || y < 0 || y >= height) return  null
+        if (w < 0 || x + w >= width || h < 0 || x + h >= height) return null
+
+        val result = Image.black(w, h)
+        for (i in x..<(x + w))
+            for (j in y..<(y + h)) {
+                val originalPixel = bufferedImage.getRGB(i, j)
+                result.bufferedImage.setRGB(i - x, j - y, originalPixel)
+            }
+        return result
+    }
+
+    companion object {
+        fun black(width: Int, height: Int): Image {
+            val buffImage = BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
+            val pixels = IntArray(width * height) { 0 }
+            buffImage.setRGB(0, 0, width, height, pixels, 0, width)
+            return Image(buffImage)
+        }
+
+        fun load(path: String) =
+            Image(ImageIO.read(File(path)))
+
+        fun loadResources(path: String) =
+            load("src/main/resources/$path")
+
+    }
+}
+
+object ImagePlayground {
+    @JvmStatic
+    fun main(args: Array<String>) {
+        Image.loadResources("").crop(640, 400, 640, 400)?.saveResource("cropped.jpg")
+    }
+}
