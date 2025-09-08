@@ -88,12 +88,12 @@ fun main() {
     // looping - instructions
     // for loops
     println("inclusive range")
-    for (i in 1 .. 10) {
+    for (i in 1..10) {
         println(i)
     }
 
     println("exclusive range")
-    for (i in 1 ..< 10) {
+    for (i in 1..<10) {
         println(i)
     }
 
@@ -103,7 +103,7 @@ fun main() {
     }
 
     println("inclusive range, step 2")
-    for (i in 1 .. 10 step 2) {
+    for (i in 1..10 step 2) {
         println(i)
     }
 
@@ -114,7 +114,7 @@ fun main() {
 
     // arrays
     println("iterating over collection")
-    val anArray = arrayOf(5,2,1,3,4,7,6)
+    val anArray = arrayOf(5, 2, 1, 3, 4, 7, 6)
     for (elem in anArray) {
         println(elem)
     }
