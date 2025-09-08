@@ -2,15 +2,17 @@ package practice
 
 import java.awt.Dimension
 import java.awt.Graphics
+import java.util.*
 import javax.swing.JFrame
 import javax.swing.JPanel
 import javax.swing.WindowConstants
+import kotlin.system.exitProcess
 
-object UI {
+object App {
     private lateinit var frame: JFrame
     private lateinit var imagePanel: ImagePanel
 
-    class ImagePanel(private var image: Image): JPanel() {
+    class ImagePanel(private var image: Image) : JPanel() {
         override fun paintComponent(g: Graphics) {
             super.paintComponent(g)
             // render the picture inside this "graphics"
@@ -24,6 +26,8 @@ object UI {
             revalidate()
             repaint()
         }
+
+        fun getImage() = image
 
     }
 
@@ -45,7 +49,28 @@ object UI {
 
     @JvmStatic
     fun main(args: Array<String>) {
-        loadResource("cat-cat-vibing.gif")
+
+        val scanner = Scanner(System.`in`)
+
+        while (true) {
+            print("> ")
+            val command = scanner.nextLine()
+            val words = command.split(" ")
+            val action = words[0]
+            when (action) {
+                "load" -> try {
+                    loadResource(words[1])
+                } catch (e: Exception) {
+                    println("Error: cannot load image at path ${words[1]}")
+                }
+                "save" ->
+                    if (!this::frame.isInitialized)
+                        println("Error: No image loaded.")
+                    else
+                        imagePanel.getImage().saveResource(words[1])
+                "exit" -> exitProcess(0)
+            }
+        }
 
     }
 
