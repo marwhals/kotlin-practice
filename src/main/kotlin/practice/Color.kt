@@ -45,9 +45,24 @@ class Color(red: Int, green: Int, blue: Int) {
         else if (v >= 255) 255
         else v
 
+    companion object {
+        val BLACK = Color(0, 0, 0)
+        val RED = Color(255, 0, 0)
+        val GREEN = Color(0, 255, 0)
+        val BLUE = Color(0, 0, 255)
+        val GRAY = Color(128, 128, 128)
+
+        fun fromHex(arg: Int): Color {
+            val red = (arg and 0xFF0000) shr 16
+            val green = (arg and 0xFF00) shr 8
+            val blue = arg and 0xFF
+            return Color(red, green, blue)
+        }
+    }
+
 }
 
 fun main() {
-    val shape: Color = Color(123,433,12)
-    shape.draw(13,54, "src/main/resources/shape.jpg")
+    val shape: Color = Color(123, 433, 12)
+    shape.draw(13, 54, "src/main/resources/shape.jpg")
 }
