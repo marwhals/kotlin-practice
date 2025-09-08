@@ -1,4 +1,4 @@
-package docker.practice.oop
+package object_orientated_programming
 
 /**
  * Generics

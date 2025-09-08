@@ -1,4 +1,4 @@
-package docker.practice.basics
+package basics
 
 fun main() {
     // statically-typed language

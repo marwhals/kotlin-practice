@@ -1,4 +1,4 @@
-package docker.practice.fp
+package functional_programming
 
 object HOFs {
 

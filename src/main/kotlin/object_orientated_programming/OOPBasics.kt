@@ -1,4 +1,4 @@
-package docker.practice.oop
+package object_orientated_programming
 
 // object-oriented programming
 class Person(val firstName: String, val lastName: String, age: Int) { // Primary constructor

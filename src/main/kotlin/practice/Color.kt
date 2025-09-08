@@ -1,4 +1,4 @@
-package docker.practice.practice
+package practice
 
 import java.awt.image.BufferedImage
 import java.io.File

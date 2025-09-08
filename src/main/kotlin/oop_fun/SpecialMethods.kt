@@ -1,4 +1,4 @@
-package docker.practice.oopfun
+package oop_fun
 
 /**
  * Special Methods

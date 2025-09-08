@@ -1,4 +1,4 @@
-package docker.practice.oop
+package object_orientated_programming
 
 object Inheritance {
     open class Animal { // class can be inherited

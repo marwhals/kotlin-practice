@@ -1,4 +1,4 @@
-package docker.practice.basics
+package basics
 
 // Unit == "void" in other languages
 fun simpleFunction(arg: String): Unit {
