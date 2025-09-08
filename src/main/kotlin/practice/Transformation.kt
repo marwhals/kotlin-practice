@@ -49,6 +49,8 @@ interface Transformation {
                         Noop
                     }
 
+                "invert" -> Invert
+                "grayscale" -> Grayscale
                 else -> Noop
             }
         }
@@ -70,12 +72,12 @@ class Crop(val x: Int, val y: Int, val w: Int, val h: Int) : Transformation {
 
 
 /** Requirements
-    1. make sure that the images have the exact same dimensions
-    2. create a black image from those dimensions
-    3. for every pixel in fgImage with every _corresponding_ pixel in bgImage,
-        use the blendMode to combine the colors
-        write that pixel in those coordinates in the result image
-    4. return the image
+1. make sure that the images have the exact same dimensions
+2. create a black image from those dimensions
+3. for every pixel in fgImage with every _corresponding_ pixel in bgImage,
+use the blendMode to combine the colors
+write that pixel in those coordinates in the result image
+4. return the image
  */
 
 class Blend(val foregroundImage: Image, val mode: BlendMode) : Transformation {
@@ -91,14 +93,14 @@ class Blend(val foregroundImage: Image, val mode: BlendMode) : Transformation {
         // 2 - Create the black image
         val result = Image.black(width, height)
         // 3 - combine colors pixel by pixel and write to corresponding resulting image
-        for (x in 0 ..< width)
-            for (y in 0 ..< height)
+        for (x in 0..<width)
+            for (y in 0..<height)
                 result.setColor(
                     x,
                     y,
                     mode.combine(
-                        foregroundImage.getColor(x,y),
-                        backgroundImage.getColor(x,y)
+                        foregroundImage.getColor(x, y),
+                        backgroundImage.getColor(x, y)
                     )
                 )
         // 4 - return the resulting image
@@ -106,6 +108,44 @@ class Blend(val foregroundImage: Image, val mode: BlendMode) : Transformation {
 
     }
 }
+
+/**
+ * Create an Invert and Grayscale transformation
+ * - Invert - for each pixel return a new pixel which is (255,255,255) - (R,G,B)
+ * - Grayscale - For every pixel, return a new pixel with r=g=b=N where N is the average of the original R,G,B values
+ *
+ * - Add to the parse method
+ * - Run it
+ */
+
+abstract class PixelTransformation(val pixelOperation: (Color) -> Color) :
+    Transformation { // General any pixel by pixel transformation
+    override fun process(image: Image): Image {
+        val width = image.width
+        val height = image.height
+        val result = Image.black(width, height)
+        for (x in 0..<width)
+            for (y in 0..<height) {
+                val originalColor = image.getColor(x, y)
+                val newColor = pixelOperation(originalColor)
+                result.setColor(x, y, newColor)
+            }
+        return result
+    }
+}
+
+object Invert : PixelTransformation({ color ->
+    Color(
+        255 - color.red,
+        255 - color.green,
+        255 - color.blue,
+    )
+})
+
+object Grayscale : PixelTransformation({ color ->
+    val avg = (color.red + color.green + color.blue) / 3
+    Color(avg, avg, avg)
+})
 
 object Noop : Transformation {
     override fun process(image: Image): Image = image
