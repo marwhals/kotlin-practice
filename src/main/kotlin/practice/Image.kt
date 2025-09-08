@@ -1,5 +1,6 @@
 package practice
 
+import java.awt.Graphics
 import java.awt.image.BufferedImage
 import java.io.File
 import javax.imageio.ImageIO
@@ -10,7 +11,7 @@ import javax.imageio.ImageIO
  * - Needs coordinates: x,y, width and height
  */
 
-class Image(val bufferedImage: BufferedImage) {
+class Image(private val bufferedImage: BufferedImage) {
     val width = bufferedImage.width
     val height = bufferedImage.height
 
@@ -45,6 +46,10 @@ class Image(val bufferedImage: BufferedImage) {
         return result
     }
 
+    fun draw(g: Graphics) {
+        g.drawImage(bufferedImage, 0, 0, null)
+    }
+
     companion object {
         fun black(width: Int, height: Int): Image {
             val buffImage = BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
@@ -56,7 +61,7 @@ class Image(val bufferedImage: BufferedImage) {
         fun load(path: String) =
             Image(ImageIO.read(File(path)))
 
-        fun loadResources(path: String) =
+        fun loadResource(path: String) =
             load("src/main/resources/$path")
 
     }
@@ -65,6 +70,6 @@ class Image(val bufferedImage: BufferedImage) {
 object ImagePlayground {
     @JvmStatic
     fun main(args: Array<String>) {
-        Image.loadResources("").crop(640, 400, 640, 400)?.saveResource("cropped.jpg")
+        Image.loadResource("").crop(640, 400, 640, 400)?.saveResource("cropped.jpg")
     }
 }
