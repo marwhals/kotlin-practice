@@ -63,6 +63,7 @@ class Color(red: Int, green: Int, blue: Int) {
 }
 
 fun main() {
-    val shape: Color = Color(123, 433, 12)
-    shape.draw(13, 54, "src/main/resources/shape.jpg")
+//    val shape: Color = Color(123, 433, 12)
+//    shape.draw(13, 54, "src/main/resources/shape.jpg")
+    Color.BLUE.draw(1000, 560, "src/main/resources/blue.jpg")
 }

@@ -69,6 +69,17 @@ object App {
                     else
                         imagePanel.getImage().saveResource(words[1])
                 "exit" -> exitProcess(0)
+                else -> {
+                    val transformation = Transformation.parse(command)
+                    val newImage = transformation.process(imagePanel.getImage())
+                    imagePanel.replaceImage(newImage)
+                    frame.pack()
+                }
+                /*
+                1) - Use Transformation.parse(command) -> a Transformation instance
+                2) - Run the transformation on the current image -> a new image
+                3) Use imagePanel.replaceImage to replace the current image with the new image
+                 */
             }
         }
 

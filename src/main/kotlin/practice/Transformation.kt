@@ -14,11 +14,13 @@ import java.io.IOException
  *      - parse("blend paris.jpg transparency")
  *      - parse("master yoda") -> Noop
  *
- *  hints
+ *  Useful:
  *  - string.split(" ") -> array of strings (words)
  *  - string.toInt() -> convert a String to a number
  *  - BlendMode.parse()
  *  4) Application main method
+ *  5) Parse transformations in the main app
+ *  6) Implement the transformations
  */
 
 interface Transformation {
@@ -56,17 +58,52 @@ interface Transformation {
 }
 
 class Crop(val x: Int, val y: Int, val w: Int, val h: Int) : Transformation {
-    override fun process(image: Image): Image {
-        // TODO - actually crop the image
-        println("Cropping the image at some coordinates")
-        return image
-    }
+    override fun process(image: Image): Image =
+        //Look into using Elvis operator
+        try {
+            image.crop(x, y, w, h)!! // can crash due to Index out of bounds
+        } catch (e: Exception) {
+            println("Error: coordinates are out of bounds. Bounds: ${image.width} x ${image.height}")
+            image
+        }
 }
+
+
+/** Requirements
+    1. make sure that the images have the exact same dimensions
+    2. create a black image from those dimensions
+    3. for every pixel in fgImage with every _corresponding_ pixel in bgImage,
+        use the blendMode to combine the colors
+        write that pixel in those coordinates in the result image
+    4. return the image
+ */
 
 class Blend(val foregroundImage: Image, val mode: BlendMode) : Transformation {
     override fun process(backgroundImage: Image): Image {
-        println("Blending 2 images")
-        return backgroundImage
+        // 1 - Dimension check
+        if (foregroundImage.width != backgroundImage.width || foregroundImage.height != backgroundImage.height) {
+            println("Error: images don't have the same sizes: ${foregroundImage.width} x ${foregroundImage.height} vs  ${backgroundImage.width} x ${backgroundImage.height} ")
+            return backgroundImage
+        }
+
+        val width = foregroundImage.width
+        val height = foregroundImage.width
+        // 2 - Create the black image
+        val result = Image.black(width, height)
+        // 3 - combine colors pixel by pixel and write to corresponding resulting image
+        for (x in 0 ..< width)
+            for (y in 0 ..< height)
+                result.setColor(
+                    x,
+                    y,
+                    mode.combine(
+                        foregroundImage.getColor(x,y),
+                        backgroundImage.getColor(x,y)
+                    )
+                )
+        // 4 - return the resulting image
+        return result
+
     }
 }
 

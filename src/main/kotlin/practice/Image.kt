@@ -15,6 +15,12 @@ class Image(private val bufferedImage: BufferedImage) {
     val width = bufferedImage.width
     val height = bufferedImage.height
 
+    fun getColor(x: Int, y: Int): Color =
+        Color.fromHex(bufferedImage.getRGB(x, y))
+
+    fun setColor(x: Int, y: Int, color: Color) =
+        bufferedImage.setRGB(x, y, color.toInt())
+
     fun save(path: String) =
         ImageIO.write(bufferedImage, "JPG", File(path))
 
@@ -34,7 +40,7 @@ class Image(private val bufferedImage: BufferedImage) {
 
     fun crop(x: Int, y: Int, w: Int, h: Int): Image? {
         // Dimension checks
-        if (x < 0 || x >= width || y < 0 || y >= height) return  null
+        if (x < 0 || x >= width || y < 0 || y >= height) return null
         if (w < 0 || x + w >= width || h < 0 || x + h >= height) return null
 
         val result = Image.black(w, h)
