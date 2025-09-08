@@ -24,31 +24,29 @@ class Person(val firstName: String, val lastName: String, age: Int) { // Primary
         }
 
     /** Getters and setters in Kotlin
-        - Properties with get() and/or set(value) may or may not have backing fields (= memory zones for them).
-        - Create a backing field simply by using `field` in the implementation of get() or set().
-        - The compiler detects if you have a backing field or not.
-        - if you have a backing field, you MUST initialize the property
-        - if you don't have a backing field, you CANNOT initialize the property
+    - Properties with get() and/or set(value) may or may not have backing fields (= memory zones for them).
+    - Create a backing field simply by using `field` in the implementation of get() or set().
+    - The compiler detects if you have a backing field or not.
+    - if you have a backing field, you MUST initialize the property
+    - if you don't have a backing field, you CANNOT initialize the property
      */
 
     // initialization
     lateinit var favLanguage: String
     fun initializeFavLang() {
-        if (!this::favLanguage.isInitialized)
-            favLanguage = "Kotlin"
+        if (!this::favLanguage.isInitialized) favLanguage = "Kotlin"
     }
 
     fun greet() = // METHOD
         "Hi everyone, my name is $firstName"
 
     // OVERLOADING = multiple methods with the same name and different signatures
-    fun greet(firstName: String): String =
-        "Hi $firstName, my name is ${this.firstName}, how do you do?"
+    fun greet(firstName: String): String = "Hi $firstName, my name is ${this.firstName}, how do you do?"
 
     // secondary (overloaded) constructors
     // MUST always invoke another constructor
-    constructor(firstName: String, lastName: String): this(firstName, lastName, 0)
-    constructor(): this("Jane", "Doe")
+    constructor(firstName: String, lastName: String) : this(firstName, lastName, 0)
+    constructor() : this("Jane", "Doe")
 }
 
 // immutable = data cannot be changed, must create another instance

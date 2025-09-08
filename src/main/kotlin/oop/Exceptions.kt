@@ -5,7 +5,7 @@ import kotlin.jvm.Throws
 /**
  * Exceptions
  * - Something wrong with the logic of the application
- * Hierachy
+ * Hierarchy
  * - Throwable
  *  - Exception - something wrong with the logic of the application
  *      - RuntimeException - usually our own exceptions derive from here
@@ -44,7 +44,7 @@ object Exceptions {
         } catch (e: IllegalArgumentException) {
             // this catches the exception
             Person.create("Daniel", 100)
-        } catch (e:  RuntimeException) {
+        } catch (e: RuntimeException) {
             Person.create("Daniel", 99)
         } finally {
             // runs NO MATTER WHAT
@@ -69,12 +69,11 @@ object Exceptions {
                 - ...
      */
 
-    class MyException(val count: Int): RuntimeException("Something wrong") {
+    class MyException(val count: Int) : RuntimeException("Something wrong") {
         // properties, methods
     }
 
-    fun demoMyException(): String =
-        throw MyException(4)
+    fun demoMyException(): String = throw MyException(4)
 
     @JvmStatic
     fun main(args: Array<String>) {

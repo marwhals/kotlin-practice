@@ -1,6 +1,6 @@
 package docker.practice.oop
 
-//TODO excercises
+//TODO exercises
 
 
 // object in Kotlin = definition of a type + the ONLY instance of that type

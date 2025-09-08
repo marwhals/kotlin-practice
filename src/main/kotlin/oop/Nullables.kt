@@ -5,7 +5,7 @@ package docker.practice.oop
  * - Possibly null values
  * ---- Cannot use properties or methods
  * ---- Cannot be assigned to a concrete (non-nullable) type
- * - Requries NULL checks
+ * - Requires NULL checks
  */
 
 object Nullables {
@@ -22,18 +22,16 @@ object Nullables {
     val maybeDeveloper: Developer? = null; // possible
     //                  ^^^^^^^^^^ nullable type
 
-    fun createDeveloper(name: String) =
-        if (name.isNotEmpty()) Developer(name, "Kotlin")
-        else null
+    fun createDeveloper(name: String) = if (name.isNotEmpty()) Developer(name, "Kotlin")
+    else null
 
     val maybeDeveloper_v2: Developer? = createDeveloper("Master Yoda")
     // once you have a nullable, you CANNOT access properties or methods
     // val masterYoda = maybeDeveloper_v2.name
 
-    fun makeDevWriteCode(dev: Developer?, code: String) =
-        if (dev != null) dev.writeCode(code) // "flow typing"
-        // ^ on this branch, the compiler KNOWS that the value is not null -> can use proerties/methods
-        else println("Error: developer is null")
+    fun makeDevWriteCode(dev: Developer?, code: String) = if (dev != null) dev.writeCode(code) // "flow typing"
+    // ^ on this branch, the compiler KNOWS that the value is not null -> can use proerties/methods
+    else println("Error: developer is null")
 
     // if you KNOW that a nullable is NOT null, then you can force the value to be of concrete type
     val masterYoda = maybeDeveloper_v2!! // type is now concrete
@@ -51,6 +49,7 @@ object Nullables {
 
     // side note: safe casting
     val something: Any = 42
+
     // if you know you have an Int, you can cast it down
     val anInt = something as Int // crashes if you're wrong
     val maybeInt = something as? Int // does not crash but returns nullable

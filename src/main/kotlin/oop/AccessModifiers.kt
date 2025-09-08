@@ -24,13 +24,12 @@ object AccessModifiers {
         // useful for libraries
     }
 
-    class Kid(override val name: String, age: Int): Person(name) {
-        fun greetPolitely(): String =
-            sayHi() + "I love to play!"
+    class Kid(override val name: String, age: Int) : Person(name) {
+        fun greetPolitely(): String = sayHi() + "I love to play!"
     }
 
     // complication
-    class KidWithParents(override val name: String, val age: Int, val mom: Person, val dad: Person): Person(name) {
+    class KidWithParents(override val name: String, val age: Int, val mom: Person, val dad: Person) : Person(name) {
         // sayHi is protected, so I should be able to access it
         // ... only on THIS instance, not on other instances!
 
@@ -43,8 +42,7 @@ object AccessModifiers {
     class MyService private constructor(url: String) {
         // usually comes with a companion object
         companion object {
-            fun local(): MyService =
-                MyService("127.0.0.1")
+            fun local(): MyService = MyService("127.0.0.1")
         }
     }
 

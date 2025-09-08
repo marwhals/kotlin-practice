@@ -4,10 +4,10 @@ package docker.practice.oop
  * Generics
  * - Reuse code on potentially unrelated types
  * Pros
- * - No code duplicatoin
+ * - No code duplication
  * - Full type safety
  * Cons
- * - Sometimes difficult for new comers from dynamic typing e.g: Python / JavaScript
+ * - Sometimes difficult for newcomers from dynamic typing e.g: Python / JavaScript
  */
 
 object Generics {
@@ -26,12 +26,12 @@ object Generics {
         // 36 more methods
     }
 
-    class EmptyIntList: MyIntList {
+    class EmptyIntList : MyIntList {
         override fun head(): Int = throw NoSuchElementException()
         override fun tail(): MyIntList = throw NoSuchElementException()
     }
 
-    class NonEmptyIntList(private val h: Int, private val t: MyIntList): MyIntList {
+    class NonEmptyIntList(private val h: Int, private val t: MyIntList) : MyIntList {
         override fun head(): Int = h
         override fun tail(): MyIntList = t
     }
@@ -46,12 +46,12 @@ object Generics {
         // all 36 more methods, duplicated
     }
 
-    class EmptyStringList: MyStringList {
+    class EmptyStringList : MyStringList {
         override fun head(): String = throw NoSuchElementException()
         override fun tail(): MyStringList = throw NoSuchElementException()
     }
 
-    class NonEmptyStringList(private val h: String, private val t: MyStringList): MyStringList {
+    class NonEmptyStringList(private val h: String, private val t: MyStringList) : MyStringList {
         override fun head(): String = h
         override fun tail(): MyStringList = t
     }
@@ -67,12 +67,12 @@ object Generics {
         fun tail(): MyGeneralList
     }
 
-    class EmptyGeneralList: MyGeneralList {
+    class EmptyGeneralList : MyGeneralList {
         override fun head(): Any = throw NoSuchElementException()
         override fun tail(): MyGeneralList = throw NoSuchElementException()
     }
 
-    class NonEmptyGeneralList(private val h: Any, private val t: MyGeneralList): MyGeneralList {
+    class NonEmptyGeneralList(private val h: Any, private val t: MyGeneralList) : MyGeneralList {
         override fun head(): Any = h
         override fun tail(): MyGeneralList = t
     }
@@ -86,19 +86,19 @@ object Generics {
         //                 ^ generic type/type argument
         fun head(): A
         fun tail(): MyLinkedList<A>
+
         // 36 more methods
         companion object { // MyLinkedList.____
-            fun <A> single(elem: A): MyLinkedList<A> =
-                NonEmptyList(elem, EmptyList())
+            fun <A> single(elem: A): MyLinkedList<A> = NonEmptyList(elem, EmptyList())
         }
     }
 
-    class EmptyList<A>: MyLinkedList<A> {
+    class EmptyList<A> : MyLinkedList<A> {
         override fun head(): A = throw NoSuchElementException()
         override fun tail(): MyLinkedList<A> = throw NoSuchElementException()
     }
 
-    class NonEmptyList<A> (private val h: A, private val t: MyLinkedList<A>): MyLinkedList<A> {
+    class NonEmptyList<A>(private val h: A, private val t: MyLinkedList<A>) : MyLinkedList<A> {
         override fun head(): A = h
         override fun tail(): MyLinkedList<A> = t
     }
@@ -117,8 +117,7 @@ object Generics {
     interface MyMap<K, V>
 
     // generic functions
-    fun <A> singleElem(elem: A): MyLinkedList<A> =
-        NonEmptyList(elem, EmptyList())
+    fun <A> singleElem(elem: A): MyLinkedList<A> = NonEmptyList(elem, EmptyList())
 
     // NOTE: objects cannot have generic type arguments
     // companion objects: can use generic method
@@ -127,9 +126,11 @@ object Generics {
     @JvmStatic
     fun main(args: Array<String>) {
         // [1,2,3,4]
-        val simpleNumbers = NonEmptyIntList(1, NonEmptyIntList(2, NonEmptyIntList(3, NonEmptyIntList(4, EmptyIntList()))))
+        val simpleNumbers =
+            NonEmptyIntList(1, NonEmptyIntList(2, NonEmptyIntList(3, NonEmptyIntList(4, EmptyIntList()))))
 
-        val simpleNumbers_v2: MyLinkedList<Int> = NonEmptyList(1, NonEmptyList(2, NonEmptyList(3, NonEmptyList(4, EmptyList()))))
+        val simpleNumbers_v2: MyLinkedList<Int> =
+            NonEmptyList(1, NonEmptyList(2, NonEmptyList(3, NonEmptyList(4, EmptyList()))))
         val meaningOfLife = simpleNumbers_v2.head() + 41
 
         val simpleStrings = NonEmptyList("I", NonEmptyList("love", NonEmptyList("Kotlin", EmptyList())))
