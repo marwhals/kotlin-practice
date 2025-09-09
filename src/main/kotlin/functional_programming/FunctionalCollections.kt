@@ -84,7 +84,7 @@ object FunctionalCollections {
      * 5. concatenate "kotlin" a number of times, by using just the standard library API, NOT concatenate(n, s)
      */
 
-    fun excercises() {
+    fun exercises() {
         // 1
         val strings = listOf("Something", "Something Else", "None of the somethings")
         val map = strings.map { strings -> strings.length }

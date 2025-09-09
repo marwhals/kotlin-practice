@@ -56,12 +56,47 @@ class Image(private val bufferedImage: BufferedImage) {
         g.drawImage(bufferedImage, 0, 0, null)
     }
 
+    fun window(xCentre: Int, yCentre: Int, width: Int, height: Int): Window {
+        val offsetX = (width - 1) / 2
+        val offsetY = (height - 1) / 2
+
+        val horizontalCoordinates = ((xCentre - offsetX) .. (xCentre + offsetX))
+            .map { x ->
+                if (x <= 0) 0
+                else if (x >= this.width) this.width - 1
+                else x
+            }
+
+        val verticalCoordinates = ((yCentre - offsetY) .. (yCentre + offsetY))
+            .map { y ->
+                if (y <= 0) 0
+                else if (y >= this.height) this.height - 1
+                else y
+            }
+
+        val colors = verticalCoordinates
+            .flatMap { y ->
+                horizontalCoordinates.map { x -> getColor(x,y) }
+            }
+
+        return Window(width, height, colors)
+    }
+
     companion object {
         fun black(width: Int, height: Int): Image {
             val buffImage = BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
             val pixels = IntArray(width * height) { 0 }
             buffImage.setRGB(0, 0, width, height, pixels, 0, width)
             return Image(buffImage)
+        }
+
+        fun fromColors(width: Int, height: Int, colors: List<Color>): Image {
+            val bufferedImage = BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
+            val pixels = colors
+                .map { color -> color.toInt() }
+                .toIntArray()
+            bufferedImage.setRGB(0,0, width, height, pixels, 0, width)
+            return Image(bufferedImage)
         }
 
         fun load(path: String) =

@@ -71,7 +71,7 @@ object App {
                 "exit" -> exitProcess(0)
                 else -> {
                     val transformation = Transformation.parse(command)
-                    val newImage = transformation.process(imagePanel.getImage())
+                    val newImage = transformation.invoke(imagePanel.getImage())
                     imagePanel.replaceImage(newImage)
                     frame.pack()
                 }
